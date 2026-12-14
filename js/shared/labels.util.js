@@ -1,7 +1,7 @@
 export const EQUIPMENT_LABELS = {
   on: "Ligado",
   off: "Desligado",
-  unknown: "Sem dados",
+  unknown: "Sem leitura",
 };
 
 export const ALERT_LABELS = {

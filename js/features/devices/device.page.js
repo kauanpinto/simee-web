@@ -134,10 +134,12 @@ function render(device) {
   els.statLight.textContent =
     device.lightRaw === null
       ? "Sem dados"
-      : device.lightRaw >= LIGHT_THRESHOLD
+      : device.lightRaw <= LIGHT_THRESHOLD
         ? "Escuro"
         : "Claro";
-  els.statPower.textContent = formatWatts(device.powerW);
+  els.statPower.textContent = device.currentValid
+    ? formatWatts(device.powerW)
+    : "Sem leitura";
 
   els.todayKwh.textContent = formatKwh(device.energy.todayWh / 1000);
   renderChart(device.energy.hourlyWh);
