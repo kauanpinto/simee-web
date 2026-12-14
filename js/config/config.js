@@ -1,5 +1,5 @@
 export const config = {
-  apiBaseUrl: "http://localhost:3000/v1",
+  apiBaseUrl: "https://simee-api.onrender.com/v1",
   refreshMs: 15000,
   firebaseConfig: {
     apiKey: "AIzaSyA1eWxEUFxHd01gSgkyOWGE09IX6EJAoGQ",
