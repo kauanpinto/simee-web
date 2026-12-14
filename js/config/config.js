@@ -1,13 +1,15 @@
 export const config = {
-  apiBaseUrl: "https://sice-api-yyna.onrender.com",
+  apiBaseUrl: "http://localhost:3000/v1",
+  refreshMs: 15000,
   firebaseConfig: {
-    apiKey: "AIzaSyDc4936nxPaiPYErck15uHwa1-vvghWwKw",
-    authDomain: "sice-48e9c.firebaseapp.com",
-    databaseURL: "https://sice-48e9c-default-rtdb.firebaseio.com",
-    projectId: "sice-48e9c",
-    messagingSenderId: "162447557403",
-    appId: "1:162447557403:web:0ba7f522c263db06d949be",
+    apiKey: "AIzaSyA1eWxEUFxHd01gSgkyOWGE09IX6EJAoGQ",
+    authDomain: "simee-iot.firebaseapp.com",
+    databaseURL: "https://simee-iot-default-rtdb.firebaseio.com",
+    projectId: "simee-iot",
+    storageBucket: "simee-iot.firebasestorage.app",
+    messagingSenderId: "19086172265",
+    appId: "1:19086172265:web:2d4111bd5141e1c42082f8",
   },
   vapidKey:
-    "BPKLuTIaJk_stdhg81QaI454lVi6MFZDWJLfW06VGSfll5Ck09kI0I_KOMRnsNOKyxojwRBGqbYeWt2H0xsJBek",
+    "BKurLiYMoTh6H86TENMeoZc4v6hX6lOaZTarcI9LpBafoEdPbwesEAMVLdz3DvWOCJraRDTRZcylNM4MboWk27M",
 };

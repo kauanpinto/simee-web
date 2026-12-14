@@ -1,43 +1,249 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SICE - Entrar</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="S.I.M.E.E. monitora luminosidade, presença e consumo elétrico de equipamentos por meio de sensores IoT."
+    />
+    <title>S.I.M.E.E. | Monitoramento de energia e ambiente</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Space+Grotesk:wght@700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script type="module" src="js/shared/init.js"></script>
+    <script type="module" src="js/features/landing/landing.page.js"></script>
   </head>
-  <body data-page="login">
-    <main class="login-container">
-      <h1>SICE</h1>
-      <section class="card login-card">
-        <h2>Entrar</h2>
-        <form id="login-form">
-          <label
-            >E-mail<input
-              type="email"
-              name="email"
-              autocomplete="email"
-              required
-          /></label>
-          <label
-            >Senha<input
-              type="password"
-              name="password"
-              autocomplete="current-password"
-              required
-          /></label>
-          <button class="btn" type="submit" data-role="login-btn">
-            Entrar
+  <body>
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+    <header class="app-header">
+      <div class="app-header__inner">
+        <a class="app-header__brand" href="index.html">
+          <img class="app-mark app-mark--light" src="./assets/logo.png" />
+          <img class="app-mark app-mark--dark" src="./assets/logo-dark.png" />
+          <span>S.I.M.E.E.</span>
+        </a>
+
+        <nav class="app-header__nav" aria-label="Principal">
+          <a href="#recursos">Recursos</a>
+          <a href="#seguranca">Segurança</a>
+          <a href="#sensores">Sensores</a>
+        </nav>
+
+        <div class="app-header__actions">
+          <button
+            id="theme-toggle"
+            class="button button--ghost button--icon"
+            type="button"
+            aria-pressed="false"
+          >
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+            <span class="visually-hidden">Alternar tema escuro</span>
           </button>
-          <p role="alert" class="error" data-role="login-error" hidden></p>
-        </form>
+          <a class="button button--secondary" href="signin.html">Entrar</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="page">
+      <section class="landing-top" aria-labelledby="hero-title">
+        <div class="landing-hero">
+          <p class="section-eyebrow">Monitoramento de energia e ambiente</p>
+          <h1 id="hero-title">
+            Sistema Inteligente de Monitoramento de Equipamentos Elétricos
+          </h1>
+          <p class="landing-hero__lead">
+            O S.I.M.E.E. acompanha as condições do ambiente e o consumo de
+            energia de equipamentos elétricos a partir de sensores IoT
+            conectados à internet.
+          </p>
+          <p class="text-muted">
+            Você vê, em um único painel, se cada equipamento está ligado, se há
+            presença no local, qual é a luminosidade, quanto de energia foi
+            consumida no mês e quando algo sai do esperado.
+          </p>
+          <div class="actions-row">
+            <a class="button button--primary" href="signup.html">Criar conta</a>
+            <a class="button button--secondary" href="signin.html">Entrar</a>
+          </div>
+        </div>
+
+        <aside class="card landing-steps" aria-labelledby="steps-title">
+          <h2 id="steps-title" class="section-title">Como começar</h2>
+          <ol class="landing-steps__list">
+            <li class="landing-steps__item">
+              <span class="landing-steps__number" aria-hidden="true">1</span>
+              <div>
+                <h3 class="landing-steps__title">Ligue o aparelho</h3>
+                <p class="text-muted">
+                  Ao ligar, o S.I.M.E.E. exibe um código de pareamento no
+                  monitor serial.
+                </p>
+              </div>
+            </li>
+            <li class="landing-steps__item">
+              <span class="landing-steps__number" aria-hidden="true">2</span>
+              <div>
+                <h3 class="landing-steps__title">Crie sua conta</h3>
+                <p class="text-muted">
+                  Confirme seu e-mail e informe se recebe benefício de energia.
+                </p>
+              </div>
+            </li>
+            <li class="landing-steps__item">
+              <span class="landing-steps__number" aria-hidden="true">3</span>
+              <div>
+                <h3 class="landing-steps__title">Vincule pelo código</h3>
+                <p class="text-muted">
+                  Digite o código no painel e acompanhe o equipamento em tempo
+                  real.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </aside>
+      </section>
+
+      <section
+        id="recursos"
+        class="landing-section"
+        aria-labelledby="features-title"
+      >
+        <div class="landing-section__head">
+          <p class="section-eyebrow">Recursos</p>
+          <h2 id="features-title" class="section-title">O que o sistema faz</h2>
+        </div>
+
+        <ul class="feature-grid">
+          <li class="card feature-card">
+            <span class="feature-card__icon" aria-hidden="true">
+              <i class="fa-solid fa-eye"></i>
+            </span>
+            <h3 class="feature-card__title">Estado do equipamento</h3>
+            <p class="text-muted">
+              Mostra se o equipamento está ligado, se há presença no ambiente e
+              o nível de luminosidade do local.
+            </p>
+          </li>
+
+          <li class="card feature-card">
+            <span class="feature-card__icon" aria-hidden="true">
+              <i class="fa-solid fa-chart-column"></i>
+            </span>
+            <h3 class="feature-card__title">Consumo e custo</h3>
+            <p class="text-muted">
+              Registra a energia consumida por hora, o total acumulado no mês e
+              uma estimativa do custo, com projeção ao fim do período.
+            </p>
+          </li>
+
+          <li class="card feature-card">
+            <span class="feature-card__icon" aria-hidden="true">
+              <i class="fa-solid fa-bell"></i>
+            </span>
+            <h3 class="feature-card__title">Configuração e alertas</h3>
+            <p class="text-muted">
+              Defina horários de funcionamento e limites de consumo. Quando algo
+              sai do combinado, o sistema envia um alerta.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section
+        id="sensores"
+        class="landing-section"
+        aria-labelledby="sensors-title"
+      >
+        <div class="landing-section__head">
+          <p class="section-eyebrow">Sensores</p>
+          <h2 id="sensors-title" class="section-title">O que é medido</h2>
+        </div>
+
+        <dl class="card spec-list">
+          <div class="spec-list__row">
+            <dt>Presença</dt>
+            <dd>
+              Sensor de movimento infravermelho indica se há pessoas no
+              ambiente.
+            </dd>
+          </div>
+          <div class="spec-list__row">
+            <dt>Luminosidade</dt>
+            <dd>Sensor de luz informa a claridade do local.</dd>
+          </div>
+          <div class="spec-list__row">
+            <dt>Consumo</dt>
+            <dd>
+              Sensor de corrente mede a potência do equipamento ao longo do
+              tempo.
+            </dd>
+          </div>
+          <div class="spec-list__row">
+            <dt>Acionamento</dt>
+            <dd>Relé liga e desliga o equipamento manualmente, pelo painel.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section
+        id="seguranca"
+        class="landing-section"
+        aria-labelledby="security-title"
+      >
+        <div class="landing-section__head">
+          <p class="section-eyebrow">Segurança</p>
+          <h2 id="security-title" class="section-title">
+            Acesso e privacidade
+          </h2>
+        </div>
+
+        <ul class="card check-list">
+          <li class="check-list__item">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span
+              >Entrada com e-mail e senha, com confirmação do endereço.</span
+            >
+          </li>
+          <li class="check-list__item">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span>Cada aparelho pertence a uma única conta.</span>
+          </li>
+          <li class="check-list__item">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span
+              >A comunicação entre os dispositivos e o painel é totalmente
+              segura e testada.</span
+            >
+          </li>
+        </ul>
+      </section>
+
+      <section class="landing-cta" aria-labelledby="cta-title">
+        <div>
+          <h2 id="cta-title" class="section-title">
+            Comece a acompanhar seus equipamentos
+          </h2>
+          <p class="text-muted">Criar a conta leva menos de um minuto.</p>
+        </div>
+        <a class="button button--primary" href="signup.html">Criar conta</a>
       </section>
     </main>
-    <script type="module" src="./js/pages/login.page.js"></script>
+
+    <footer id="app-footer" class="app-footer"></footer>
   </body>
 </html>

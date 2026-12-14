@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>S.I.M.E.E. | Criar conta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script type="module" src="js/shared/init.js"></script>
+    <script type="module" src="js/features/auth/signup.page.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Pular para o formulário</a>
+
+    <main id="main" class="auth-layout">
+      <section class="auth-card" aria-labelledby="signup-title">
+        <header class="auth-card__header">
+          <a class="app-header__brand" href="index.html">
+            <img class="app-mark app-mark--light" src="./assets/logo.png" />
+            <img class="app-mark app-mark--dark" src="./assets/logo-dark.png" />
+            <span>S.I.M.E.E.</span>
+          </a>
+          <h1 id="signup-title">Criar conta</h1>
+          <p class="text-muted">
+            Depois do cadastro, enviaremos um e-mail para confirmar seu
+            endereço.
+          </p>
+        </header>
+
+        <form id="signup-form" class="auth-card__form" novalidate>
+          <div class="form-field">
+            <label class="form-field__label" for="signup-name">Nome</label>
+            <input
+              id="signup-name"
+              class="form-field__input"
+              type="text"
+              autocomplete="name"
+              maxlength="60"
+              placeholder="Como você quer ser chamado"
+              aria-describedby="signup-name-error"
+            />
+            <p id="signup-name-error" class="form-field__error" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label class="form-field__label" for="signup-email">E-mail</label>
+            <input
+              id="signup-email"
+              class="form-field__input"
+              type="email"
+              autocomplete="email"
+              inputmode="email"
+              spellcheck="false"
+              placeholder="nome@instituicao.edu.br"
+              aria-describedby="signup-email-error"
+            />
+            <p id="signup-email-error" class="form-field__error" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label class="form-field__label" for="signup-password">Senha</label>
+            <div class="form-field__control-wrap">
+              <input
+                id="signup-password"
+                class="form-field__input form-field__input--with-toggle"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Mínimo de 8 caracteres"
+                aria-describedby="signup-password-hint signup-password-error"
+              />
+              <button
+                id="signup-password-toggle"
+                class="form-field__visibility-toggle"
+                type="button"
+                aria-label="Mostrar senha"
+                aria-pressed="false"
+              >
+                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p id="signup-password-hint" class="form-field__hint">
+              Use pelo menos 8 caracteres.
+            </p>
+            <p id="signup-password-error" class="form-field__error" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label class="form-field__label" for="signup-confirm"
+              >Confirmar senha</label
+            >
+            <div class="form-field__control-wrap">
+              <input
+                id="signup-confirm"
+                class="form-field__input form-field__input--with-toggle"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Digite a senha novamente"
+                aria-describedby="signup-confirm-error"
+              />
+              <button
+                id="signup-confirm-toggle"
+                class="form-field__visibility-toggle"
+                type="button"
+                aria-label="Mostrar senha"
+                aria-pressed="false"
+              >
+                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p id="signup-confirm-error" class="form-field__error" hidden></p>
+          </div>
+
+          <fieldset class="fieldset" aria-describedby="benefit-hint">
+            <legend class="fieldset__legend">Benefício de energia</legend>
+            <p id="benefit-hint" class="form-field__hint">
+              Recebe benefício de energia elétrica? Se sim, os primeiros 80 kWh
+              do mês não entram no cálculo do custo.
+            </p>
+            <div class="options-grid">
+              <label class="option-row">
+                <input type="radio" name="benefit" value="no" checked />
+                <span>Não recebo</span>
+              </label>
+              <label class="option-row">
+                <input type="radio" name="benefit" value="yes" />
+                <span>Sim, recebo</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div
+            id="signup-error"
+            class="notice notice--destructive"
+            role="alert"
+            hidden
+          >
+            <i
+              class="notice__icon fa-solid fa-circle-exclamation"
+              aria-hidden="true"
+            ></i>
+            <p class="notice__text"></p>
+          </div>
+
+          <button
+            id="signup-submit"
+            class="button button--primary button--full"
+            type="submit"
+          >
+            <span class="button__label">Criar conta</span>
+          </button>
+        </form>
+
+        <p class="auth-card__footer">
+          Já tem conta? <a href="signin.html">Entrar</a>
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

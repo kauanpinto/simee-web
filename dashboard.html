@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>S.I.M.E.E. | Painel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script type="module" src="js/shared/init.js"></script>
+    <script
+      type="module"
+      src="js/features/dashboard/dashboard.page.js"
+    ></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+    <header class="app-header">
+      <div class="app-header__inner">
+        <a class="app-header__brand" href="dashboard.html">
+          <img class="app-mark app-mark--light" src="./assets/logo.png" />
+          <img class="app-mark app-mark--dark" src="./assets/logo-dark.png" />
+          <span>S.I.M.E.E.</span>
+        </a>
+        <div class="app-header__actions">
+          <button
+            id="push-toggle"
+            class="button button--ghost button--icon"
+            type="button"
+            aria-pressed="false"
+            title="Ativar alertas"
+            hidden
+          >
+            <i class="fa-solid fa-bell-slash" aria-hidden="true"></i>
+            <span class="visually-hidden">Alertas no navegador</span>
+          </button>
+          <button
+            id="theme-toggle"
+            class="button button--ghost button--icon"
+            type="button"
+            aria-pressed="false"
+          >
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+            <span class="visually-hidden">Alternar tema escuro</span>
+          </button>
+          <button id="logout" class="button button--secondary" type="button">
+            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+            <span>Sair</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="page">
+      <div class="page__header">
+        <div>
+          <h1 class="page__title">Painel</h1>
+          <p class="text-muted page__lead">
+            Acompanhe seus aparelhos, o consumo e os alertas ativos.
+          </p>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="summary-grid" aria-label="Resumo">
+          <button
+            id="open-claim"
+            class="button button--primary summary-action"
+            type="button"
+          >
+            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            <span>Vincular aparelho</span>
+          </button>
+
+          <dl class="summary-card">
+            <dt class="summary-card__label">Aparelhos</dt>
+            <dd id="summary-total" class="summary-card__value">0</dd>
+          </dl>
+
+          <dl class="summary-card">
+            <dt class="summary-card__label">Online</dt>
+            <dd id="summary-online" class="summary-card__value">0</dd>
+          </dl>
+
+          <dl class="summary-card">
+            <dt class="summary-card__label">Alertas ativos</dt>
+            <dd id="summary-alerts" class="summary-card__value">0</dd>
+          </dl>
+        </section>
+
+        <section class="card total-card" aria-labelledby="total-title">
+          <div class="section-head">
+            <h2 id="total-title" class="section-title">Consumo do mês</h2>
+            <span id="total-benefit" class="badge badge--online" hidden
+              >Benefício ativo</span
+            >
+          </div>
+          <dl class="key-value">
+            <div class="key-value__row">
+              <dt>Energia</dt>
+              <dd id="total-kwh" class="numeric">0 kWh</dd>
+            </div>
+            <div class="key-value__row">
+              <dt>Custo estimado</dt>
+              <dd id="total-cost" class="numeric">R$ 0,00</dd>
+            </div>
+            <div class="key-value__row">
+              <dt>Projeção do mês</dt>
+              <dd id="total-projection" class="numeric">Dados insuficientes</dd>
+            </div>
+            <div class="key-value__row">
+              <dt>Gratuito (benefício)</dt>
+              <dd id="total-free" class="numeric">Não se aplica</dd>
+            </div>
+          </dl>
+          <p id="total-tariff" class="text-muted">Tarifa de R$ 0,00 por kWh</p>
+        </section>
+
+        <div class="dashboard-devices">
+          <div
+            id="dashboard-status"
+            class="notice notice--destructive"
+            role="alert"
+            hidden
+          >
+            <i
+              class="notice__icon fa-solid fa-circle-exclamation"
+              aria-hidden="true"
+            ></i>
+            <p class="notice__text"></p>
+          </div>
+
+          <ul id="device-list" class="device-grid" role="list"></ul>
+
+          <section
+            id="empty-state"
+            class="empty-state"
+            aria-labelledby="empty-title"
+            hidden
+          >
+            <i
+              class="fa-solid fa-plug-circle-plus empty-state__icon"
+              aria-hidden="true"
+            ></i>
+            <h2 id="empty-title" class="empty-state__title">
+              Nenhum aparelho vinculado
+            </h2>
+            <p class="text-muted">
+              Ligue o S.I.M.E.E. e leia o código de pareamento no monitor serial
+              do aparelho. Depois, informe o código aqui.
+            </p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer id="app-footer" class="app-footer"></footer>
+
+    <dialog id="claim-dialog" class="dialog" aria-labelledby="claim-title">
+      <form id="claim-form" class="dialog__form" novalidate>
+        <h2 id="claim-title" class="dialog__title">Vincular aparelho</h2>
+        <p class="text-muted">
+          Digite o código de 8 caracteres exibido no monitor serial do aparelho.
+        </p>
+
+        <div class="form-field">
+          <label class="form-field__label" for="claim-code"
+            >Código de pareamento</label
+          >
+          <input
+            id="claim-code"
+            class="form-field__input form-field__input--code"
+            type="text"
+            maxlength="8"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            placeholder="XXXXXXXX"
+            aria-describedby="claim-code-error"
+          />
+          <p id="claim-code-error" class="form-field__error" hidden></p>
+        </div>
+
+        <div class="form-field">
+          <label class="form-field__label" for="claim-name"
+            >Nome do aparelho</label
+          >
+          <input
+            id="claim-name"
+            class="form-field__input"
+            type="text"
+            maxlength="40"
+            placeholder="Ex.: Lâmpada da sala"
+            aria-describedby="claim-name-hint claim-name-error"
+          />
+          <p
+            id="claim-name-hint"
+            class="form-field__hint"
+            role="status"
+            hidden
+          ></p>
+          <p id="claim-name-error" class="form-field__error" hidden></p>
+        </div>
+
+        <div
+          id="claim-error"
+          class="notice notice--destructive"
+          role="alert"
+          hidden
+        >
+          <i
+            class="notice__icon fa-solid fa-circle-exclamation"
+            aria-hidden="true"
+          ></i>
+          <p class="notice__text"></p>
+        </div>
+
+        <div class="dialog__footer">
+          <button
+            id="claim-cancel"
+            class="button button--secondary"
+            type="button"
+          >
+            <span class="button__label">Cancelar</span>
+          </button>
+          <button
+            id="claim-submit"
+            class="button button--primary"
+            type="submit"
+          >
+            <span class="button__label">Vincular</span>
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <p id="toast" class="toast" role="status" hidden></p>
+  </body>
+</html>

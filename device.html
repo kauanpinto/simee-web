@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>S.I.M.E.E. | Aparelho</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script type="module" src="js/shared/init.js"></script>
+    <script type="module" src="js/features/devices/device.page.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+    <header class="app-header">
+      <div class="app-header__inner">
+        <a class="app-header__brand" href="dashboard.html">
+          <img class="app-mark app-mark--light" src="./assets/logo.png" />
+          <img class="app-mark app-mark--dark" src="./assets/logo-dark.png" />
+          <span>S.I.M.E.E.</span>
+        </a>
+        <div class="app-header__actions">
+          <button
+            id="push-toggle"
+            class="button button--ghost button--icon"
+            type="button"
+            aria-pressed="false"
+            title="Ativar alertas"
+            hidden
+          >
+            <i class="fa-solid fa-bell-slash" aria-hidden="true"></i>
+            <span class="visually-hidden">Alertas no navegador</span>
+          </button>
+          <button
+            id="theme-toggle"
+            class="button button--ghost button--icon"
+            type="button"
+            aria-pressed="false"
+          >
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+            <span class="visually-hidden">Alternar tema escuro</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="page">
+      <a class="back-link" href="dashboard.html">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        <span>Voltar ao painel</span>
+      </a>
+
+      <div class="page__header">
+        <div class="page__heading">
+          <h1 id="device-title" class="page__title">Aparelho</h1>
+          <span id="device-online" class="badge badge--offline"
+            >Carregando</span
+          >
+        </div>
+        <div class="action-row">
+          <button
+            id="open-settings"
+            class="button button--secondary"
+            type="button"
+          >
+            <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+            <span>Configurar</span>
+          </button>
+          <button id="open-delete" class="button button--danger" type="button">
+            <i class="fa-solid fa-link-slash" aria-hidden="true"></i>
+            <span>Desvincular</span>
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="device-error"
+        class="notice notice--destructive"
+        role="alert"
+        hidden
+      >
+        <i
+          class="notice__icon fa-solid fa-circle-exclamation"
+          aria-hidden="true"
+        ></i>
+        <p class="notice__text"></p>
+      </div>
+
+      <section class="card relay-control" aria-labelledby="relay-title">
+        <div>
+          <h2 id="relay-title" class="section-title">Controle manual</h2>
+          <p id="relay-status" class="relay-control__status">Sem dados</p>
+          <p id="relay-hint" class="relay-control__hint" hidden></p>
+        </div>
+        <button
+          id="relay-btn"
+          class="button button--primary"
+          type="button"
+          aria-pressed="false"
+        >
+          <span class="button__label">Ligar</span>
+        </button>
+      </section>
+
+      <dl class="metric-grid" aria-label="Estado atual">
+        <div class="metric-tile">
+          <dt class="metric-tile__label">Equipamento</dt>
+          <dd id="stat-equipment" class="metric-tile__value">Sem dados</dd>
+        </div>
+        <div class="metric-tile">
+          <dt class="metric-tile__label">Presença</dt>
+          <dd id="stat-presence" class="metric-tile__value">Sem dados</dd>
+        </div>
+        <div class="metric-tile">
+          <dt class="metric-tile__label">Luminosidade</dt>
+          <dd id="stat-light" class="metric-tile__value">Sem dados</dd>
+        </div>
+        <div class="metric-tile">
+          <dt class="metric-tile__label">Potência</dt>
+          <dd id="stat-power" class="metric-tile__value numeric">0 W</dd>
+        </div>
+      </dl>
+
+      <div class="section-grid">
+        <section class="card" aria-labelledby="energy-title">
+          <div class="section-head">
+            <h2 id="energy-title" class="section-title">Consumo de hoje</h2>
+            <span id="today-kwh" class="numeric">0 kWh</span>
+          </div>
+          <div
+            id="hourly-chart"
+            class="energy-chart"
+            role="img"
+            aria-label="Consumo por hora de hoje"
+          ></div>
+          <div class="energy-chart-axis numeric" aria-hidden="true">
+            <span>00h</span>
+            <span>12h</span>
+            <span>23h</span>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="cost-title">
+          <h2 id="cost-title" class="section-title">Mês atual</h2>
+          <dl class="key-value">
+            <div class="key-value__row">
+              <dt>Energia</dt>
+              <dd id="month-kwh" class="numeric">0 kWh</dd>
+            </div>
+            <div class="key-value__row">
+              <dt>Custo até agora</dt>
+              <dd id="month-cost" class="numeric">R$ 0,00</dd>
+            </div>
+            <div class="key-value__row">
+              <dt>Projeção do mês</dt>
+              <dd id="month-projection" class="numeric">Dados insuficientes</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+
+      <section class="card" aria-labelledby="alerts-title">
+        <h2 id="alerts-title" class="section-title">Alertas ativos</h2>
+        <ul id="alert-list" class="alert-list" hidden></ul>
+        <p id="no-alerts" class="text-muted">Nenhum alerta ativo.</p>
+      </section>
+    </main>
+
+    <footer id="app-footer" class="app-footer"></footer>
+
+    <dialog
+      id="settings-dialog"
+      class="dialog"
+      aria-labelledby="settings-title"
+    >
+      <form id="settings-form" class="dialog__form" novalidate>
+        <h2 id="settings-title" class="dialog__title">Configurar aparelho</h2>
+
+        <div class="form-field">
+          <label class="form-field__label" for="set-name">Nome</label>
+          <input
+            id="set-name"
+            class="form-field__input"
+            type="text"
+            maxlength="40"
+          />
+        </div>
+
+        <fieldset class="fieldset">
+          <legend class="fieldset__legend">Funcionamento</legend>
+          <div class="options-grid">
+            <label class="option-row">
+              <input type="radio" name="mode" value="window" checked />
+              <span>Janela de intervalo</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mode" value="always" />
+              <span>24 horas por dia</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div id="window-fields" class="field-pair">
+          <div class="form-field">
+            <label class="form-field__label" for="set-start"
+              >Início da janela</label
+            >
+            <input id="set-start" class="form-field__input" type="time" />
+          </div>
+          <div class="form-field">
+            <label class="form-field__label" for="set-end">Fim da janela</label>
+            <input id="set-end" class="form-field__input" type="time" />
+          </div>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend class="fieldset__legend">Alertas</legend>
+          <div class="options-grid">
+            <label class="option-row">
+              <input id="alert-absence" type="checkbox" />
+              <span>Ligado sem presença</span>
+            </label>
+            <label id="alert-dark-row" class="option-row">
+              <input id="alert-dark" type="checkbox" />
+              <span>Ligado no escuro</span>
+            </label>
+            <label id="alert-outside-row" class="option-row">
+              <input id="alert-outside" type="checkbox" />
+              <span>Ligado fora do horário</span>
+            </label>
+            <label class="option-row">
+              <input id="alert-high" type="checkbox" />
+              <span>Consumo alto no dia</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field-pair">
+          <div class="form-field">
+            <label class="form-field__label" for="set-grace"
+              >Tolerância (minutos)</label
+            >
+            <input
+              id="set-grace"
+              class="form-field__input"
+              type="number"
+              min="1"
+              inputmode="numeric"
+            />
+          </div>
+          <div class="form-field">
+            <label class="form-field__label" for="set-reminder"
+              >Lembrete (minutos)</label
+            >
+            <input
+              id="set-reminder"
+              class="form-field__input"
+              type="number"
+              min="1"
+              inputmode="numeric"
+            />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-field__label" for="set-high"
+            >Limite de consumo por dia (kWh)</label
+          >
+          <input
+            id="set-high"
+            class="form-field__input"
+            type="number"
+            min="0.1"
+            step="0.1"
+            inputmode="decimal"
+          />
+        </div>
+
+        <div
+          id="settings-error"
+          class="notice notice--destructive"
+          role="alert"
+          hidden
+        >
+          <i
+            class="notice__icon fa-solid fa-circle-exclamation"
+            aria-hidden="true"
+          ></i>
+          <p class="notice__text"></p>
+        </div>
+
+        <div class="dialog__footer">
+          <button
+            id="settings-cancel"
+            class="button button--secondary"
+            type="button"
+          >
+            <span class="button__label">Cancelar</span>
+          </button>
+          <button
+            id="settings-save"
+            class="button button--primary"
+            type="submit"
+          >
+            <span class="button__label">Salvar</span>
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="confirm-dialog" class="dialog" aria-labelledby="confirm-title">
+      <form method="dialog" class="dialog__form">
+        <h2 id="confirm-title" class="dialog__title">Confirmar ação</h2>
+        <p id="confirm-text" class="text-muted"></p>
+        <div class="dialog__footer">
+          <button
+            id="confirm-cancel"
+            class="button button--secondary"
+            type="submit"
+            value="cancel"
+          >
+            <span class="button__label">Cancelar</span>
+          </button>
+          <button
+            id="confirm-ok"
+            class="button button--destructive"
+            type="submit"
+            value="ok"
+          >
+            <span class="button__label">Confirmar</span>
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <p id="toast" class="toast" role="status" hidden></p>
+  </body>
+</html>
